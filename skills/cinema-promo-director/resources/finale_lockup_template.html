@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "NotoSC"; src: url("../assets/fonts/NotoSansSC-Bold.otf") format("opentype"); font-weight: 700; }
+  @font-face { font-family: "NotoSC"; src: url("../assets/fonts/NotoSansSC-Medium.otf") format("opentype"); font-weight: 500; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; font-family: "NotoSC", sans-serif; }
+  /* Top-weighted dark-sky curtain keeps horizon skyline and reflections completely crisp below */
+  .curtain {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(2,7,18,0.82) 0%, rgba(2,8,20,0.68) 54%, rgba(2,8,20,0.28) 78%, rgba(2,7,18,0.72) 100%);
+    opacity: 0;
+  }
+  canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 3; }
+  .intro-cap {
+    position: absolute; left: 0; right: 0; bottom: 56px; padding: 68px 0 50px; text-align: center; z-index: 4;
+    background: linear-gradient(180deg, rgba(2,7,18,0) 0%, rgba(2,7,18,0.74) 55%, rgba(2,7,18,0.92) 100%);
+  }
+  .intro-cap span {
+    font-size: 46px; font-weight: 700; color: #ffffff; letter-spacing: 10px;
+    text-shadow: 0 8px 34px rgba(0,0,0,0.96);
+  }
+  .center {
+    position: absolute; left: 0; right: 0; top: 72px; bottom: 330px; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .brand { font-size: 28px; font-weight: 500; color: #e2f2ff; letter-spacing: 5px; margin-bottom: 20px; text-shadow: 0 4px 16px rgba(0,0,0,0.95); }
+  .hero {
+    font-size: 158px; font-weight: 700; letter-spacing: 28px; padding-left: 28px; line-height: 1.06;
+    background: linear-gradient(180deg, #ffffff 18%, #bceeff 66%, #00d4ff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 48px rgba(0, 212, 255, 0.50));
+  }
+  .sub {
+    font-size: 34px; font-weight: 500; color: #eef7ff; letter-spacing: 3px;
+    margin-top: 20px; max-width: 1460px; text-shadow: 0 6px 24px rgba(0,0,0,0.98);
+  }
+  .pill {
+    margin-top: 32px; padding: 12px 46px; border-radius: 999px;
+    border: 1.5px solid rgba(255, 200, 55, 0.82); background: rgba(6, 14, 30, 0.62);
+    font-size: 25px; font-weight: 700; color: #ffd970; letter-spacing: 5px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<div id="curtain" class="curtain"></div>
+<canvas id="cv" width="1920" height="1080"></canvas>
+
+<div id="introCap" class="intro-cap"><span>以创新之光 · 智联未来世界</span></div>
+
+<div id="lockup" class="center" style="opacity:0">
+  <div id="brand" class="brand">YOUR INSTITUTION / ORGANIZATION</div>
+  <div id="hero" class="hero">项目主标</div>
+  <div id="sub" class="sub">完整项目副标题或核心技术定位一句话总结</div>
+  <div id="pill" class="pill">2027 年度创新项目 / 竞赛标识</div>
+</div>
+
+<script type="module">
+const curtain = document.getElementById("curtain");
+const introCap = document.getElementById("introCap");
+const lockup = document.getElementById("lockup");
+const hero = document.getElementById("hero");
+const brand = document.getElementById("brand");
+const sub = document.getElementById("sub");
+const pill = document.getElementById("pill");
+const ctx = document.getElementById("cv").getContext("2d");
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+const stars = Array.from({ length: 56 }, (_, i) => ({
+  x: ((i * 211 + 83) % 1920),
+  y: ((i * 113 + 59) % 720),
+  r: 1.4 + (i % 3) * 0.8,
+  sp: 12 + (i % 4) * 7,
+  gold: i % 3 === 0,
+}));
+
+function drawFrame(t) {
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  const aIntro = t < 1.55 ? easeOut((t - 0.15) / 0.42) : clamp(1 - (t - 1.55) / 0.40);
+  introCap.style.opacity = String(aIntro);
+  introCap.style.transform = `translateY(${(1 - easeOut((t - 0.15) / 0.42)) * 20}px)`;
+
+  const lt = t - 2.00;
+  const cAlpha = easeOut(lt / 0.70);
+  curtain.style.opacity = String(cAlpha);
+
+  if (lt > 0) {
+    const ring = easeOut((lt - 0.08) / 1.25);
+    if (ring > 0 && ring < 1) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - ring) * 0.58})`;
+      ctx.lineWidth = 4.5 * (1 - ring) + 1.2;
+      ctx.beginPath(); ctx.arc(960, 440, 80 + ring * 740, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(255, 200, 55, ${(1 - ring) * 0.46})`;
+      ctx.lineWidth = 2.5 * (1 - ring) + 1;
+      ctx.beginPath(); ctx.arc(960, 440, 40 + ring * 560, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    for (const s of stars) {
+      const yy = (s.y - lt * s.sp + 720) % 720;
+      ctx.fillStyle = s.gold ? `rgba(255, 200, 55, ${0.36 * cAlpha})` : `rgba(0, 229, 255, ${0.34 * cAlpha})`;
+      ctx.beginPath(); ctx.arc(s.x, yy, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const endFade = t < 6.80 ? 1 : clamp(1 - (t - 6.80) / 0.70);
+  const pH = easeOut((lt - 0.10) / 0.58);
+  const pB = easeOut((lt - 0.34) / 0.48);
+  const pS = easeOut((lt - 0.52) / 0.48);
+  const pP = easeOut((lt - 0.75) / 0.48);
+
+  lockup.style.opacity = String(lt > 0 ? endFade : 0);
+  hero.style.opacity = String(pH); hero.style.transform = `scale(${1.12 - pH * 0.12})`;
+  brand.style.opacity = String(pB); brand.style.transform = `translateY(${(1 - pB) * -18}px)`;
+  sub.style.opacity = String(pS); sub.style.transform = `translateY(${(1 - pS) * 18}px)`;
+  pill.style.opacity = String(pP); pill.style.transform = `translateY(${(1 - pP) * 18}px)`;
+}
+
+window.film = {
+  duration: 7.5,
+  ready: Promise.all([
+    document.fonts.ready,
+    document.fonts.load('700 158px "NotoSC"'),
+    document.fonts.load('500 34px "NotoSC"'),
+  ]),
+  frame(t) { drawFrame(t); },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "NotoSC"; src: url("../assets/fonts/NotoSansSC-Bold.otf") format("opentype"); font-weight: 700; }
+  @font-face { font-family: "NotoSC"; src: url("../assets/fonts/NotoSansSC-Medium.otf") format("opentype"); font-weight: 500; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; font-family: "NotoSC", sans-serif; }
+  .scrim {
+    position: absolute; left: 0; right: 0; bottom: 56px; height: 340px;
+    background: linear-gradient(180deg, rgba(2,7,18,0) 0%, rgba(2,7,18,0.72) 55%, rgba(2,7,18,0.95) 100%);
+  }
+  .phase { position: absolute; left: 112px; bottom: 106px; z-index: 4; }
+  .kicker {
+    font-family: Consolas, "NotoSC", monospace; font-size: 24px; font-weight: 700;
+    letter-spacing: 6px; margin-bottom: 10px; text-shadow: 0 4px 16px rgba(0,0,0,0.95);
+  }
+  .ttl {
+    font-size: 78px; font-weight: 700; color: #ffffff; letter-spacing: 5px; line-height: 1.08;
+    text-shadow: 0 10px 36px rgba(0,0,0,0.96);
+  }
+  .sub {
+    font-size: 30px; font-weight: 500; color: #dff3ff; margin-top: 12px; letter-spacing: 3px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.95);
+  }
+</style>
+</head>
+<body>
+<div class="scrim"></div>
+
+<div id="p1" class="phase">
+  <div class="kicker" style="color:#00e5ff">ACT II · PHASE ONE KICKER</div>
+  <div class="ttl">第一阶段电影主标题</div>
+  <div class="sub">一句话讲清画面正在发生的真实技术突破</div>
+</div>
+
+<div id="p2" class="phase" style="opacity:0">
+  <div class="kicker" style="color:#ffc837">ACT II · PHASE TWO KICKER</div>
+  <div class="ttl">第二阶段承接主标题</div>
+  <div class="sub">用量化指标或落地价值完成情绪跃升</div>
+</div>
+
+<script type="module">
+const p1 = document.getElementById("p1");
+const p2 = document.getElementById("p2");
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+window.film = {
+  duration: 7.5,
+  ready: Promise.all([
+    document.fonts.ready,
+    document.fonts.load('700 78px "NotoSC"'),
+    document.fonts.load('500 30px "NotoSC"'),
+  ]),
+  frame(t) {
+    const a1 = t < 3.55 ? easeOut((t - 0.15) / 0.38) : clamp(1 - (t - 3.55) / 0.35);
+    p1.style.opacity = String(a1);
+    p1.style.transform = `translateY(${(1 - easeOut((t - 0.15) / 0.38)) * 22}px)`;
+
+    const a2 = t < 3.85 ? 0 : (t < 7.05 ? easeOut((t - 3.85) / 0.38) : clamp(1 - (t - 7.05) / 0.40));
+    p2.style.opacity = String(a2);
+    p2.style.transform = `translateY(${(1 - easeOut((t - 3.85) / 0.38)) * 22}px)`;
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<style>
+  .cinema-video {
+    object-fit: cover;
+    filter: contrast(1.06) saturate(1.06);
+    --of-grain: 0.06;
+    --of-vignette: 0.22;
+  }
+  .cinema-finale {
+    object-fit: cover;
+    filter: contrast(1.08) brightness(0.92) saturate(1.04);
+    --of-grain: 0.06;
+    --of-vignette: 0.26;
+  }
+  .cinema-gfx {
+    --of-grain: 0.07;
+    --of-vignette: 0.20;
+  }
+</style>
+</head>
+<body>
+<!-- Track 1: Theatrical 2.35:1 Anamorphic Cinema Bars -->
+<section>
+  <iframe id="scope" src="shots/cinema_scope.html#t=0,78" at="0"></iframe>
+</section>
+
+<!-- Track 2: Transparent Cinema Typography & Minimal HUD Overlays -->
+<section>
+  <iframe id="ov1"  src="shots/ov_01_problem.html#t=0,6.5"   at="0"></iframe>
+  <iframe id="ov3"  src="shots/ov_03_hero_tech.html#t=0,7.5" at="13.5"></iframe>
+  <iframe id="ov12" src="shots/ov_12_finale.html#t=0,7.5"    at="70.5"></iframe>
+</section>
+
+<!-- Track 3: Main Visual Cut (Continuous 0..78s, ZERO static PPT slides) -->
+<section>
+  <video  id="v1"  src="assets/veo/veo_01_painpoint.mp4#t=0,6.5"      at="0"    muted class="cinema-video"  overrides='[{"fade":[0.35,0.20]}]'></video>
+  <iframe id="s2"  src="shots/s02_mechanism_3d.html#t=0,7.0"          at="6.5"        class="cinema-gfx"></iframe>
+  <video  id="v3"  src="assets/veo/veo_02_breakthrough.mp4#t=0.2,7.7" at="13.5" muted class="cinema-video"  overrides='[{"fade":[0.20,0.20]}]'></video>
+  <!-- Add Acts II–IV live footage and animated empirical curve shots end-to-end here -->
+  <video  id="v12" src="assets/veo/veo_12_finale_night.mp4#t=0.3,7.8" at="70.5" muted class="cinema-finale" overrides='[{"fade":[0.30,0.70]}]'></video>
+</section>
+
+<!-- Track 4: Music Bus A (Odd Acts: Act I Suspense + Act III Tech Electronic) -->
+<section>
+  <audio id="m1" src="assets/music/act1_suspense.mp3#t=0,14.2"      at="0"    volume="1.20" overrides='[{"fade":[0.40,1.10]}]'></audio>
+  <audio id="m3" src="assets/music/act3_futuretech.mp3#t=15.0,35.8" at="35.4" volume="0.74" overrides='[{"fade":[0.85,1.20]}]'></audio>
+</section>
+
+<!-- Track 5: Music Bus B (Even Acts: Act II Cyberpunk Drop + Act IV Epic Orchestral) -->
+<section>
+  <audio id="m2" src="assets/music/act2_cyberpunk.mp3#t=14.8,38.1"  at="13.1" volume="0.72" overrides='[{"fade":[0.45,1.10]}]'></audio>
+  <audio id="m4" src="assets/music/act4_epic.mp3#t=70.3,93.3"       at="55.0" volume="0.82" overrides='[{"fade":[1.00,1.35]}]'></audio>
+</section>
+
+<!-- Track 6: Synced Stereo Cinema Transition SFX Bus -->
+<section>
+  <audio id="sfx" src="assets/audio/cinema_sfx.wav#t=0,78" at="0" volume="0.54"></audio>
+</section>
+</body>
+</html>

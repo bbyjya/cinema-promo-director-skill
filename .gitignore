@@ -1,0 +1,23 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node & OpenFilm caches
+node_modules/
+.openfilm/
+
+# Rendered media & temporary outputs
+*.mp4
+*.mov
+*.wav
+*.mp3
+output/
+tmp/
+scratch/
